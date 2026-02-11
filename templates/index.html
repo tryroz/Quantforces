@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Quantforces | Problems{% endblock %}
+{% block content %}
+<section class="hero glass">
+  <p class="pill">Codeforces-inspired prototype</p>
+  <h1>Competitive Programming Platform</h1>
+  <p class="lede">Create problems, accept submissions in multiple languages, and evaluate with hidden tests.</p>
+  <a class="btn primary" href="{{ url_for('new_problem') }}">Create your first problem</a>
+</section>
+
+<section class="grid two-col">
+  <article class="card">
+    <h2>Problemset</h2>
+    {% if problems %}
+    <ul class="list">
+      {% for problem in problems %}
+      <li>
+        <a href="{{ url_for('problem_detail', problem_id=problem.id) }}">{{ problem.title }}</a>
+        <small>#{{ problem.id }} · {{ problem.created_at }}</small>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>No problems yet. Start by authoring one.</p>
+    {% endif %}
+  </article>
+
+  <article class="card">
+    <h2>Recent submissions</h2>
+    {% if latest %}
+    <ul class="list monospace">
+      {% for row in latest %}
+      <li>
+        <span>#{{ row.id }} {{ row.handle }} → {{ row.title }}</span>
+        <strong class="verdict {{ row.verdict|lower|replace(' ', '-') }}">{{ row.verdict }}</strong>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>No submissions yet.</p>
+    {% endif %}
+  </article>
+</section>
+{% endblock %}

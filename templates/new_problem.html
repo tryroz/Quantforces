@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Author Problem | Quantforces{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Author a Problem</h1>
+  <form method="post" class="form-grid">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+
+    <label>Title
+      <input type="text" name="title" required maxlength="120" />
+    </label>
+
+    <label>Statement
+      <textarea name="statement" rows="8" required></textarea>
+    </label>
+
+    <label>Input specification
+      <textarea name="input_spec" rows="4" required></textarea>
+    </label>
+
+    <label>Output specification
+      <textarea name="output_spec" rows="4" required></textarea>
+    </label>
+
+    <div class="grid two-col">
+      <label>Sample input
+        <textarea name="sample_input" rows="6" required></textarea>
+      </label>
+      <label>Sample output
+        <textarea name="sample_output" rows="6" required></textarea>
+      </label>
+    </div>
+
+    <div class="grid two-col">
+      <label>Hidden test input
+        <textarea name="hidden_input" rows="6" required></textarea>
+      </label>
+      <label>Hidden expected output
+        <textarea name="hidden_output" rows="6" required></textarea>
+      </label>
+    </div>
+
+    <div class="grid two-col">
+      <label>Time limit (seconds)
+        <input type="number" step="0.1" min="0.5" max="6.0" name="time_limit" value="2" required />
+      </label>
+      <label>Memory limit (MB)
+        <input type="number" min="64" max="1024" name="memory_limit" value="256" required />
+      </label>
+    </div>
+
+    <button class="btn primary" type="submit">Publish Problem</button>
+  </form>
+</section>
+{% endblock %}
