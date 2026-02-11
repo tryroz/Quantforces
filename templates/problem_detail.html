@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}{{ problem.title }} | Quantforces{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>{{ problem.title }}</h1>
+  <p class="meta">Time limit: {{ problem.time_limit }}s · Memory limit: {{ problem.memory_limit_mb }}MB</p>
+  <h3>Statement</h3>
+  <pre class="statement">{{ problem.statement }}</pre>
+  <h3>Input</h3>
+  <pre class="statement">{{ problem.input_spec }}</pre>
+  <h3>Output</h3>
+  <pre class="statement">{{ problem.output_spec }}</pre>
+
+  <div class="grid two-col">
+    <div>
+      <h3>Sample Input</h3>
+      <pre class="statement">{{ problem.sample_input }}</pre>
+    </div>
+    <div>
+      <h3>Sample Output</h3>
+      <pre class="statement">{{ problem.sample_output }}</pre>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Submit solution</h2>
+  <form method="post" class="form-grid">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+    <div class="grid two-col">
+      <label>Handle
+        <input name="handle" maxlength="30" required placeholder="tourist" />
+      </label>
+      <label>Language
+        <select name="language" required>
+          {% for language in languages %}
+          <option value="{{ language }}">{{ language }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+    <label>Source code
+      <textarea name="source_code" rows="14" class="monospace" required></textarea>
+    </label>
+    <button type="submit" class="btn primary">Submit</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Recent submissions</h2>
+  {% if submissions %}
+  <table class="table monospace">
+    <thead><tr><th>ID</th><th>Handle</th><th>Language</th><th>Verdict</th><th>Runtime</th><th>When</th></tr></thead>
+    <tbody>
+      {% for row in submissions %}
+      <tr>
+        <td>#{{ row.id }}</td>
+        <td>{{ row.handle }}</td>
+        <td>{{ row.language }}</td>
+        <td><span class="verdict {{ row.verdict|lower|replace(' ', '-') }}">{{ row.verdict }}</span></td>
+        <td>{{ row.runtime_ms or '-' }} ms</td>
+        <td>{{ row.created_at }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No submissions yet.</p>
+  {% endif %}
+</section>
+{% endblock %}
